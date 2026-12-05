@@ -105,7 +105,10 @@ def run_scout():
             })
     return articles
 
-def classify_article(client, article, model="llama-3.3-70b-versatile"):
+DEFAULT_MODEL = "openai/gpt-oss-120b"
+
+
+def classify_article(client, article, model=DEFAULT_MODEL):
     prompt = f"""
 You are a regulatory risk analyst for an ad-tech product.
 
