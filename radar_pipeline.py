@@ -3,7 +3,7 @@ import json
 import re
 from datetime import datetime, timezone, timedelta
 from urllib.error import URLError
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 import feedparser
 
@@ -15,6 +15,8 @@ PRODUCT_DEFINITION = (
 )
 
 RSS_FEEDS = {
+    "EDPB":       "https://www.edpb.europa.eu/feed/news_en",
+    "FTC":        "https://www.ftc.gov/feeds/press-release-consumer-protection.xml",
     "IAPP":       "https://iapp.org/feed/",
     "FPF":        "https://fpf.org/feed/",
     "TechCrunch": "https://techcrunch.com/tag/ai-policy/feed/",
@@ -75,7 +77,8 @@ def run_scout():
     articles = []
     for source, url in RSS_FEEDS.items():
         try:
-            with urlopen(url, timeout=12) as response:
+            request = Request(url, headers={"User-Agent": "RegulationRadar/1.0", "Accept": "application/rss+xml, application/xml, text/xml, */*"})
+            with urlopen(request, timeout=12) as response:
                 feed = feedparser.parse(response.read(2_000_000))
         except (URLError, OSError) as error:
             print(f"{source} feed unavailable ({type(error).__name__})")
@@ -89,7 +92,8 @@ def run_scout():
                 continue
             if is_blocked(title):
                 continue
-            if not matches_keywords(title):
+            summary = clean_summary(entry.get("summary", ""))
+            if not matches_keywords(title + " " + summary):
                 continue
             seen_titles.add(title)
             articles.append({
@@ -97,7 +101,7 @@ def run_scout():
                 "title":     title,
                 "link":      link,
                 "published": entry.get("published", "Unknown"),
-                "summary":   clean_summary(entry.get("summary", "")),
+                "summary":   summary,
             })
     return articles
 
