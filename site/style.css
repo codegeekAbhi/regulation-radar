@@ -93,3 +93,32 @@ body[data-view="home"] .home-section {
   border-radius: 15px;
   background: #eff5fbe8;
 }
+
+
+body[data-view="signals"] {
+  min-height: 100vh;
+  margin: 0;
+  isolation: isolate;
+  background: #193754;
+}
+body[data-view="signals"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(#1a36502e, #19375469),
+    url("signals-background.jpg") center / cover no-repeat;
+}
+body[data-view="signals"] :is(.page-heading, .filters, #signals article) {
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid #cad8e8;
+  border-radius: 14px;
+  background: #f5faffed;
+}
+body[data-view="signals"] #count:not(:empty) {
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #f5faffed;
+}
