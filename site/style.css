@@ -66,3 +66,30 @@ body[data-view="signals"] .page-art { aspect-ratio: 1; max-width: 160px; }
   .art-heading { grid-template-columns: 1fr; }
   .page-heading .page-art { justify-self: start; }
 }
+
+
+/* The Home backdrop continues below the hero as the page scrolls. */
+body[data-view="home"] {
+  min-height: 100vh;
+  margin: 0;
+  isolation: isolate;
+  background: #10243e;
+}
+body[data-view="home"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(#10243e38, #10243e7a),
+    url("capitol-ai.jpg") center / cover no-repeat;
+}
+.home-hero {
+  background: linear-gradient(105deg, #10243ef0 12%, #10243ed2 60%, #10243e75);
+}
+body[data-view="home"] .home-section {
+  padding: clamp(15px, 3vw, 23px);
+  border: 1px solid #cad8e8;
+  border-radius: 15px;
+  background: #eff5fbe8;
+}
