@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signals | Regulation Radar</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body data-view="signals">
+  <main>
+    <nav class="site-nav" aria-label="Regulation Radar pages">
+      <a class="wordmark" href="index.html">Regulation Radar</a>
+      <div class="site-tabs">
+        <a href="index.html">Home</a>
+        <a href="signals.html" aria-current="page">Signals</a>
+        <a href="briefs.html">PM Briefs</a>
+      </div>
+    </nav>
+    <div class="page-heading art-heading">
+      <div>
+      <h1>Signals</h1>
+      <p>Filter regulatory updates by product area, jurisdiction, risk, or timeline.</p>
+      <p id="freshness" class="meta" role="status">Loading the latest snapshot…</p>
+      </div>
+      <img class="page-art" src="illustrations/global-rules.jpg" alt="A globe surrounded by AI applications">
+    </div>
+    <p class="note">Scores reflect potential product impact and timing. Open the cited source before using a signal to make a roadmap decision.</p>
+    <section class="filters" aria-label="Filter signals" hidden>
+      <label>Search<input id="search" type="search" placeholder="Regulation or product area"></label>
+      <label>Jurisdiction<select id="jurisdiction"><option value="">All jurisdictions</option></select></label>
+      <label>Risk<select id="risk_level"><option value="">All risk levels</option></select></label>
+      <label>Timeline<select id="enforcement_timeline"><option value="">All timelines</option></select></label>
+      <label>Product area<select id="affected_product_area"><option value="">All product areas</option></select></label>
+    </section>
+    <section id="matrix" aria-label="Impact and timeline matrix"></section>
+    <p id="count" aria-live="polite"></p>
+    <section id="signals" aria-label="Regulatory signals"></section>
+  </main>
+</body>
+</html>

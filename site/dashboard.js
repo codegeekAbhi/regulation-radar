@@ -27,7 +27,82 @@ function card(item) {
     citation.append(" · ", anchor);
   }
   node.append(citation);
+  if (view === "signals") {
+    const brief = element("a", "Open PM brief →");
+    brief.href = briefUrl(item);
+    node.append(brief);
+  }
   return node;
+}
+
+const view = document.body.dataset.view;
+
+function briefUrl(item) {
+  return "briefs.html?" + new URLSearchParams({ signal: item.link || item.title });
+}
+
+function showOverview(signals) {
+  const overview = byId("overview");
+  for (const [name, total] of [
+    ["All signals", signals.length],
+    ["Act Now", signals.filter(item => item.quadrant.endsWith("Act Now")).length],
+    ["Plan Ahead", signals.filter(item => item.quadrant.endsWith("Plan Ahead")).length],
+  ]) {
+    const stat = element("div", "", "overview-stat");
+    stat.append(element("strong", String(total)), element("span", name));
+    overview.append(stat);
+  }
+  const laneRank = item => lanes.findIndex(name => item.quadrant.endsWith(name));
+  const prioritized = [...signals].sort((a, b) =>
+    laneRank(a) - laneRank(b) || b.risk_score - a.risk_score).slice(0, 3);
+  const list = byId("priority-list");
+  for (const item of prioritized) {
+    const row = element("article", "", "priority-row");
+    const heading = element("h3", "");
+    const link = element("a", item.title);
+    link.href = briefUrl(item);
+    heading.append(link);
+    row.append(heading, element("p", item.quadrant + " · " + item.risk_score + "/10", "meta"));
+    list.append(row);
+  }
+  if (!prioritized.length) list.append(element("p", "No signals in the current snapshot."));
+}
+
+function showBriefs(signals) {
+  if (!signals.length) return;
+  const picker = byId("brief-signal");
+  const requested = new URLSearchParams(location.search).get("signal");
+  for (const [index, item] of signals.entries()) {
+    picker.append(new Option(item.title, String(index)));
+  }
+  const found = signals.findIndex(item => (item.link || item.title) === requested);
+  picker.value = String(Math.max(0, found));
+  const detail = byId("brief-detail");
+  const status = byId("copy-status");
+  function renderBrief() {
+    detail.replaceChildren(card(signals[Number(picker.value)]));
+    status.textContent = "";
+  }
+  picker.addEventListener("change", renderBrief);
+  byId("copy-brief").addEventListener("click", async () => {
+    const item = signals[Number(picker.value)];
+    const draft = [
+      item.title,
+      [item.quadrant, item.risk_score + "/10", item.jurisdiction, item.enforcement_timeline].filter(Boolean).join(" · "),
+      "Product area: " + item.affected_product_area,
+      "Product impact: " + item.summary,
+      "Suggested next step: " + item.action,
+      "Source: " + [item.source, item.link].filter(Boolean).join(" — "),
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(draft);
+      status.textContent = "Brief copied.";
+    } catch {
+      status.textContent = "Clipboard unavailable. You can select and copy the brief above.";
+    }
+  });
+  document.querySelector(".brief-panel").hidden = false;
+  renderBrief();
 }
 
 try {
@@ -35,40 +110,46 @@ try {
   if (!response.ok) throw Error("No snapshot");
   const { updated, signals } = await response.json();
   byId("freshness").textContent = "Last updated " + new Date(updated).toLocaleString();
-  let lane = "";
-  const buttons = new Map();
-  const filters = fields.map(id => [id, byId(id)]);
-  for (const [id, select] of filters) {
-    const values = id === "affected_product_area" ? areas : [...new Set(signals.map(item => item[id]).filter(Boolean))];
-    for (const value of values.sort()) select.append(new Option(value, value));
-  }
-  for (const name of lanes) {
-    const button = element("button", "");
-    button.type = "button";
-    button.addEventListener("click", () => { lane = lane === name ? "" : name; render(); });
-    buttons.set(name, button);
-    byId("matrix").append(button);
-  }
-
-  function render() {
-    const query = byId("search").value.trim().toLowerCase();
-    const matching = signals.filter(item =>
-      filters.every(([id, input]) => !input.value || (id === "affected_product_area"
-        ? item[id].toLowerCase().includes(input.value.toLowerCase()) : item[id] === input.value))
-      && [item.title, item.regulation_name, item.affected_product_area].join(" ").toLowerCase().includes(query));
-    for (const [name, button] of buttons) {
-      const count = matching.filter(item => item.quadrant.endsWith(name)).length;
-      button.replaceChildren(element("span", name), element("span", String(count)));
-      button.setAttribute("aria-pressed", String(lane === name));
+  if (view === "home") {
+    showOverview(signals);
+  } else if (view === "briefs") {
+    showBriefs(signals);
+  } else {
+    let lane = "";
+    const buttons = new Map();
+    const filters = fields.map(id => [id, byId(id)]);
+    for (const [id, select] of filters) {
+      const values = id === "affected_product_area" ? areas : [...new Set(signals.map(item => item[id]).filter(Boolean))];
+      for (const value of values.sort()) select.append(new Option(value, value));
     }
-    const visible = matching.filter(item => !lane || item.quadrant.endsWith(lane));
-    byId("count").textContent = visible.length ? "Showing " + visible.length + " signals" : "No signals match these filters.";
-    byId("signals").replaceChildren(...visible.map(card));
-  }
+    for (const name of lanes) {
+      const button = element("button", "");
+      button.type = "button";
+      button.addEventListener("click", () => { lane = lane === name ? "" : name; render(); });
+      buttons.set(name, button);
+      byId("matrix").append(button);
+    }
 
-  document.querySelector(".filters").hidden = false;
-  document.querySelector(".filters").addEventListener("input", render);
-  render();
+    function render() {
+      const query = byId("search").value.trim().toLowerCase();
+      const matching = signals.filter(item =>
+        filters.every(([id, input]) => !input.value || (id === "affected_product_area"
+          ? item[id].toLowerCase().includes(input.value.toLowerCase()) : item[id] === input.value))
+        && [item.title, item.regulation_name, item.affected_product_area].join(" ").toLowerCase().includes(query));
+      for (const [name, button] of buttons) {
+        const count = matching.filter(item => item.quadrant.endsWith(name)).length;
+        button.replaceChildren(element("span", name), element("span", String(count)));
+        button.setAttribute("aria-pressed", String(lane === name));
+      }
+      const visible = matching.filter(item => !lane || item.quadrant.endsWith(lane));
+      byId("count").textContent = visible.length ? "Showing " + visible.length + " signals" : "No signals match these filters.";
+      byId("signals").replaceChildren(...visible.map(card));
+    }
+
+    document.querySelector(".filters").hidden = false;
+    document.querySelector(".filters").addEventListener("input", render);
+    render();
+  }
 } catch {
   byId("freshness").textContent = "No scored snapshot has been published yet.";
 }
