@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PM Briefs | Regulation Radar</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body data-view="briefs">
+  <main>
+    <nav class="site-nav" aria-label="Regulation Radar pages">
+      <a class="wordmark" href="index.html">Regulation Radar</a>
+      <div class="site-tabs">
+        <a href="index.html">Home</a>
+        <a href="signals.html">Signals</a>
+        <a href="briefs.html" aria-current="page">PM Briefs</a>
+      </div>
+    </nav>
+    <div class="page-heading art-heading">
+      <div>
+      <h1>PM Briefs</h1>
+      <p>Review a signal and copy a short update for your team.</p>
+      <p id="freshness" class="meta" role="status">Loading the latest snapshot…</p>
+      </div>
+      <img class="page-art" src="illustrations/policy-forum.jpg" alt="A robotic hand holding a policy document above a global forum">
+    </div>
+    <div class="brief-panel" hidden>
+      <label>Regulatory signal<select id="brief-signal"></select></label>
+      <div id="brief-detail"></div>
+      <button id="copy-brief" class="hero-action" type="button">Copy brief</button>
+      <p id="copy-status" class="meta" role="status"></p>
+    </div>
+  </main>
+</body>
+</html>

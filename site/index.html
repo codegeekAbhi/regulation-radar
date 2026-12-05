@@ -7,25 +7,34 @@
   <link rel="stylesheet" href="style.css">
   <script type="module" src="dashboard.js"></script>
 </head>
-<body>
+<body data-view="home">
   <main>
-    <header>
+    <nav class="site-nav" aria-label="Regulation Radar pages">
+      <a class="wordmark" href="index.html">Regulation Radar</a>
+      <div class="site-tabs">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="signals.html">Signals</a>
+        <a href="briefs.html">PM Briefs</a>
+      </div>
+    </nav>
+    <header class="art-heading home-hero">
+      <div>
       <a class="source" href="https://github.com/codegeekAbhi/regulation-radar">GitHub repository ↗</a>
       <h1>Regulation Radar</h1>
       <p>AI and privacy signals for a consent-based ad personalization product.</p>
       <p id="freshness" role="status">Loading the latest snapshot…</p>
+      <a class="hero-action" href="signals.html">Explore signals →</a>
+      </div>
+      <img class="page-art" src="illustrations/ai-legislation.jpg" alt="An AI legislation book, scales, and a robot">
     </header>
-    <p class="note">Scores reflect potential product impact and timing. Open the cited source before using a signal to make a roadmap decision.</p>
-    <section class="filters" aria-label="Filter signals" hidden>
-      <label>Search<input id="search" type="search" placeholder="Regulation or product area"></label>
-      <label>Jurisdiction<select id="jurisdiction"><option value="">All jurisdictions</option></select></label>
-      <label>Risk<select id="risk_level"><option value="">All risk levels</option></select></label>
-      <label>Timeline<select id="enforcement_timeline"><option value="">All timelines</option></select></label>
-      <label>Product area<select id="affected_product_area"><option value="">All product areas</option></select></label>
+    <section class="home-section" aria-labelledby="overview-title">
+      <h2 id="overview-title">At a glance</h2>
+      <div id="overview"></div>
     </section>
-    <section id="matrix" aria-label="Impact and timeline matrix"></section>
-    <p id="count" aria-live="polite"></p>
-    <section id="signals" aria-label="Regulatory signals"></section>
+    <section class="home-section" aria-labelledby="priority-title">
+      <div class="section-title"><h2 id="priority-title">Priority signals</h2><a href="signals.html">View all signals →</a></div>
+      <div id="priority-list"></div>
+    </section>
   </main>
 </body>
 </html>
