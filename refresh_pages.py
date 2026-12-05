@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from time import sleep
 from urllib.parse import urlsplit
+from urllib.request import urlopen
 
 from groq import Groq
 
@@ -18,7 +19,9 @@ def main():
     model = os.getenv("GROQ_MODEL") or "llama-3.3-70b-versatile"
     client = Groq(api_key=key, timeout=25, max_retries=1)
     signals = []
-    for article in run_scout()[:30]:
+    articles = run_scout()[:30]
+    print(f"Found {len(articles)} candidate articles.")
+    for article in articles:
         try:
             report = classify_article(client, article, model)
             if "error" in report or not 1 <= int(report["risk_score"]) <= 10:
@@ -45,7 +48,15 @@ def main():
         finally:
             sleep(0.4)
     if not signals:
-        raise SystemExit("No signals were scored. The previous Pages deployment remains available.")
+        print("No signals were scored. Trying the last published snapshot.")
+        try:
+            with urlopen("https://codegeekabhi.github.io/regulation-radar/signals.json", timeout=12) as response:
+                previous = json.load(response)
+            if previous.get("signals") and previous.get("updated"):
+                Path("site/signals.json").write_text(json.dumps(previous), encoding="utf-8")
+        except (OSError, ValueError, AttributeError) as error:
+            print(f"No prior snapshot available ({type(error).__name__}). Publishing the dashboard.")
+        return
     payload = {
         "updated": datetime.now(timezone.utc).isoformat(),
         "signals": sorted(signals, key=lambda item: item["risk_score"], reverse=True),
