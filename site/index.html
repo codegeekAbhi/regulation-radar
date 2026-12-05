@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Regulation Radar</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="source" href="https://github.com/codegeekAbhi/regulation-radar">GitHub repository ↗</a>
+      <h1>Regulation Radar</h1>
+      <p>AI and privacy signals for a consent-based ad personalization product.</p>
+      <p id="freshness" role="status">Loading the latest snapshot…</p>
+    </header>
+    <p class="note">Scores reflect potential product impact and timing. Open the cited source before using a signal to make a roadmap decision.</p>
+    <section class="filters" aria-label="Filter signals" hidden>
+      <label>Search<input id="search" type="search" placeholder="Regulation or product area"></label>
+      <label>Jurisdiction<select id="jurisdiction"><option value="">All jurisdictions</option></select></label>
+      <label>Risk<select id="risk_level"><option value="">All risk levels</option></select></label>
+      <label>Timeline<select id="enforcement_timeline"><option value="">All timelines</option></select></label>
+      <label>Product area<select id="affected_product_area"><option value="">All product areas</option></select></label>
+    </section>
+    <section id="matrix" aria-label="Impact and timeline matrix"></section>
+    <p id="count" aria-live="polite"></p>
+    <section id="signals" aria-label="Regulatory signals"></section>
+  </main>
+</body>
+</html>
