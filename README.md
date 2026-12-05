@@ -16,7 +16,7 @@ Built for product managers who need to think about regulatory risk as a roadmap 
 ## How it works
 
 1. **Scout** — ingests regulatory news from 5 RSS feeds (IAPP, FPF, TechCrunch, EPIC, EFF), filters by relevance using keyword matching
-2. **Classifier** — sends each article to an LLM (Groq / llama-3.3-70b) with a structured prompt anchored to a specific ad-tech product definition
+2. **Classifier** — sends each article to an LLM (Groq / GPT-OSS 120B) with a structured prompt anchored to a specific ad-tech product definition
 3. **Analyst** — scores risk 1–10, assigns quadrant (Act Now / Plan Ahead / Monitor / Park It), and outputs a prioritized risk matrix
 
 ## Output
@@ -33,7 +33,7 @@ Built for product managers who need to think about regulatory risk as a roadmap 
 
 | Layer | Tool |
 |---|---|
-| LLM | Groq free tier (llama-3.3-70b-versatile) |
+| LLM | Groq free tier (openai/gpt-oss-120b) |
 | Data sources | RSS feeds (IAPP, FPF, TechCrunch, EPIC, EFF) |
 | UI | Streamlit |
 | Hosting | Streamlit Community Cloud and GitHub Pages |
