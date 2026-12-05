@@ -1,11 +1,8 @@
-# regulation-radar
-AI-powered regulatory risk tracker for ad-tech PMs, monitors privacy &amp; AI laws, scores product impact using LLMs
-
 # 📡 Regulation Radar
 
 > A PM tool for tracking AI governance as a product constraint,  not a legal checklist.
 
-Live app link - https://regulationradar.streamlit.app/
+**[Open Regulation Radar on GitHub Pages](https://codegeekabhi.github.io/regulation-radar/)** · [Open the Streamlit app](https://regulationradar.streamlit.app/)
 
 ## What it does
 
@@ -15,7 +12,7 @@ Built for product managers who need to think about regulatory risk as a roadmap 
 
 ## How it works
 
-1. **Scout** — ingests regulatory news from 5 RSS feeds (IAPP, FPF, TechCrunch, EPIC, EFF), filters by relevance using keyword matching
+1. **Scout** — ingests regulatory news from RSS feeds from the EDPB, FTC, IAPP, FPF, TechCrunch, EPIC, and EFF, filters by relevance using keyword matching
 2. **Classifier** — sends each article to an LLM (Groq / GPT-OSS 120B) with a structured prompt anchored to a specific ad-tech product definition
 3. **Analyst** — scores risk 1–10, assigns quadrant (Act Now / Plan Ahead / Monitor / Park It), and outputs a prioritized risk matrix
 
@@ -34,8 +31,8 @@ Built for product managers who need to think about regulatory risk as a roadmap 
 | Layer | Tool |
 |---|---|
 | LLM | Groq free tier (openai/gpt-oss-120b) |
-| Data sources | RSS feeds (IAPP, FPF, TechCrunch, EPIC, EFF) |
-| UI | Streamlit |
+| Data sources | RSS feeds (EDPB, FTC, IAPP, FPF, TechCrunch, EPIC, EFF) |
+| UI | Static HTML, CSS, and JavaScript on GitHub Pages, plus Streamlit |
 | Hosting | Streamlit Community Cloud and GitHub Pages |
 
 ## Why this is different from a ChatGPT search
