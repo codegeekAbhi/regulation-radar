@@ -122,3 +122,30 @@ body[data-view="signals"] #count:not(:empty) {
   border-radius: 6px;
   background: #f5faffed;
 }
+
+
+body[data-view="briefs"] {
+  min-height: 100vh;
+  margin: 0;
+  isolation: isolate;
+  background: #10243e;
+}
+body[data-view="briefs"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(105deg, #10243ea6 10%, #10243e20 72%),
+    url("briefs-background.jpg") right center / auto 100% no-repeat;
+}
+body[data-view="briefs"] :is(.page-heading, .brief-panel) {
+  padding: clamp(15px, 3vw, 24px);
+  border: 1px solid #cad8e8;
+  border-radius: 14px;
+  background: #f5faffed;
+}
+body[data-view="briefs"] .brief-panel { margin-top: 16px; }
+@media (max-width: 610px) {
+  body[data-view="briefs"]::before { background-position: center; background-size: auto, cover; }
+}
