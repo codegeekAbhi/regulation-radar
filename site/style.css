@@ -50,7 +50,7 @@ main { padding-block: 1rem 2.5rem; scroll-margin-top: 6rem; }
   align-items: center; overflow: clip; border-radius: var(--radius);
   background: var(--navy); color: var(--white); min-height: 270px;
 }
-body[data-view="home"] .masthead { min-height: clamp(340px, 32vw, 430px); }
+.masthead { min-height: 290px; }
 .masthead > div:first-child { position: relative; z-index: 1; padding: clamp(24px, 3.6vw, 52px); }
 .masthead h1 { overflow-wrap: break-word; min-width: 0; font: 700 clamp(2.35rem, 4.6vw, 4.8rem)/.99 var(--display-font); letter-spacing: -.04em; margin: 0 0 1rem; }
 .masthead p { color: var(--light); max-width: 42ch; margin: .5rem 0; }
@@ -138,9 +138,9 @@ button:disabled, select:disabled, input:disabled { background: var(--wash); colo
 .priority-row h3 a:hover { text-decoration: underline; }
 .priority-row div p { margin-top: .3rem; }
 .priority-row > p { font-weight: 650; color: var(--blue); }
-body:not([data-view="home"]) .masthead { min-height: 190px; grid-template-columns: minmax(0,2fr) minmax(0,1fr); }
-body:not([data-view="home"]) .masthead h1 { font-size: clamp(2rem,4vw,3.4rem); }
-body:not([data-view="home"]) .masthead > div:first-child { padding-block: 1.75rem; }
+
+
+ .masthead > div:first-child { padding-block: 1.75rem; }
 #signals { grid-template-columns: minmax(0,1fr); gap: 0; }
 #signals article { border: 0; border-top: 1px solid var(--line); background: var(--transparent); border-radius: 0; padding-inline: 0; }
 #signals article p, #brief-detail p { max-width: 72ch; }
@@ -156,8 +156,8 @@ body:not([data-view="home"]) .masthead > div:first-child { padding-block: 1.75re
 }
 @media (max-width: 650px) {
   .site-nav { padding-block: .55rem; }
-  .priority-row, body:not([data-view="home"]) .masthead { grid-template-columns: minmax(0,1fr); }
-  body:not([data-view="home"]) .masthead-art { min-height: 92px; }
+  .priority-row, .masthead { grid-template-columns: minmax(0,1fr); }
+
   .scope { width: 145px; }
   .overview-stat { padding: .75rem .35rem; }
   .overview-stat span { font-variant-numeric: tabular-nums; font-size: .81rem; }
@@ -169,11 +169,11 @@ body:not([data-view="home"]) .masthead > div:first-child { padding-block: 1.75re
   .hero-action:hover { transform: translateY(-2px); }
 }
 
-body[data-view="signals"] .masthead > div:first-child {
+.masthead > div:first-child {
   container-type: inline-size;
   min-width: 0;
 }
-body[data-view="signals"] .masthead h1 {
+.masthead h1 {
   font-size: min(8vw, 3.4rem);
   font-size: min(15cqi, 3.4rem);
   line-height: 1.08;
