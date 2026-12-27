@@ -168,3 +168,16 @@ body:not([data-view="home"]) .masthead > div:first-child { padding-block: 1.75re
   }
   .hero-action:hover { transform: translateY(-2px); }
 }
+
+body[data-view="signals"] .masthead > div:first-child {
+  container-type: inline-size;
+  min-width: 0;
+}
+body[data-view="signals"] .masthead h1 {
+  font-size: min(8vw, 3.4rem);
+  font-size: min(15cqi, 3.4rem);
+  line-height: 1.08;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
