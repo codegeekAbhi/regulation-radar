@@ -147,6 +147,13 @@ try {
   const response = await fetch("signals.json", { cache: "no-cache" });
   if (!response.ok) throw Error("No snapshot");
   const { updated, signals } = await response.json();
+  for (const item of signals) {
+    const raw = item.affected_product_area;
+    const labels = Array.isArray(raw) ? raw : String(raw ?? "").replace(/^\[|\]$/g, "").split(",");
+    item.affected_product_area = labels.map(label => String(label).trim().replace(/^['"]|['"]$/g, ""))
+      .filter(Boolean).join(", ");
+    item.quadrant = lanes.find(lane => item.quadrant?.endsWith(lane)) ?? item.quadrant ?? "";
+  }
   byId("freshness").textContent = "Last updated " + new Date(updated).toLocaleString();
   if (view === "home") {
     showOverview(signals);
