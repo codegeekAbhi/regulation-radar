@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="description" content="Search and prioritize AI and privacy regulatory signals.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Signals | Regulation Radar</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="dashboard.js"></script>
 </head>
 <body data-view="signals">
-  <main>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="shell">
     <nav class="site-nav" aria-label="Regulation Radar pages">
       <a class="wordmark" href="index.html">Regulation Radar</a>
       <div class="site-tabs">
@@ -17,14 +19,16 @@
         <a href="briefs.html">PM Briefs</a>
       </div>
     </nav>
-    <div class="page-heading art-heading">
+    <main id="main-content">
+    <header class="masthead">
       <div>
-      <h1>Signals</h1>
+      <h1>Regulatory signals</h1>
       <p>Filter regulatory updates by product area, jurisdiction, risk, or timeline.</p>
       <p id="freshness" class="meta" role="status">Loading the latest snapshot…</p>
       </div>
-      <img class="page-art" src="illustrations/global-rules.jpg" alt="A globe surrounded by AI applications">
-    </div>
+      <div class="masthead-art"><img class="page-art" decoding="async" src="illustrations/global-rules.jpg" alt="A globe surrounded by AI applications"></div>
+    </header>
+    <noscript><p class="note">Enable JavaScript to load the published snapshot.</p></noscript>
     <p class="note">Scores reflect potential product impact and timing. Open the cited source before using a signal to make a roadmap decision.</p>
     <section class="filters" aria-label="Filter signals" hidden>
       <label>Search<input id="search" type="search" placeholder="Regulation or product area"></label>
@@ -36,6 +40,8 @@
     <section id="matrix" aria-label="Impact and timeline matrix"></section>
     <p id="count" aria-live="polite"></p>
     <section id="signals" aria-label="Regulatory signals"></section>
-  </main>
+    </main>
+    <footer><a href="https://github.com/codegeekAbhi/regulation-radar">GitHub repository</a></footer>
+  </div>
 </body>
 </html>

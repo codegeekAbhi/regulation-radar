@@ -24,7 +24,7 @@ Built for product managers who need to think about regulatory risk as a roadmap 
 | [Signals](https://codegeekabhi.github.io/regulation-radar/signals.html) | Search regulatory updates and filter by jurisdiction, risk, timeline, or product area. Use the priority matrix to focus on Act Now, Plan Ahead, Monitor, or Park It. |
 | [PM Briefs](https://codegeekabhi.github.io/regulation-radar/briefs.html) | Select a signal to review its source, scored product impact, and suggested next step. Use **Copy brief** to share the summary with your team. |
 
-The top navigation stays visible as you scroll. Each page has its own AI regulation background, with tinted panels behind the controls and content for readability.
+The three pages share sticky navigation, a dark illustrated header, and a light workspace. On supported browsers, the Home illustration moves with scroll. Reduced-motion settings use the same static layout.
 
 ## Reference product
 

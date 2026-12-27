@@ -17,10 +17,11 @@ function card(item) {
     element("p", [item.regulation_name, item.jurisdiction, item.enforcement_timeline].filter(Boolean).join(" · "), "meta"),
     element("p", item.affected_product_area, "meta"),
     element("p", item.summary),
-    element("p", "Suggested next step: " + item.action));
+    element("h3", "Suggested next step"),
+    element("p", item.action));
   const citation = element("p", [item.source, item.published].filter(Boolean).join(" · "), "meta");
   if (/^https?:\/\//i.test(item.link)) {
-    const anchor = element("a", "Read source ↗");
+    const anchor = element("a", "Read source");
     anchor.href = item.link;
     anchor.target = "_blank";
     anchor.rel = "noopener noreferrer";
@@ -28,7 +29,7 @@ function card(item) {
   }
   node.append(citation);
   if (view === "signals") {
-    const brief = element("a", "Open PM brief →");
+    const brief = element("a", "Open PM brief");
     brief.href = briefUrl(item);
     node.append(brief);
   }
@@ -69,7 +70,10 @@ function showOverview(signals) {
 }
 
 function showBriefs(signals) {
-  if (!signals.length) return;
+  if (!signals.length) {
+    byId("freshness").textContent += ". No signals are available to brief.";
+    return;
+  }
   const picker = byId("brief-signal");
   const requested = new URLSearchParams(location.search).get("signal");
   for (const [index, item] of signals.entries()) {
@@ -151,5 +155,5 @@ try {
     render();
   }
 } catch {
-  byId("freshness").textContent = "No scored snapshot has been published yet.";
+  byId("freshness").textContent = "The scored snapshot is unavailable. Reload the page to retry.";
 }
