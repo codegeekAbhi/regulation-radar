@@ -12,20 +12,20 @@ function element(tag, text, className = "") {
 
 function card(item) {
   const node = element("article", "");
-  node.append(element("span", item.quadrant + " · " + item.risk_score + "/10", "tag"),
+  node.append(element("span", item.quadrant + " / " + item.risk_score + "/10", "tag"),
     element("h2", item.title),
-    element("p", [item.regulation_name, item.jurisdiction, item.enforcement_timeline].filter(Boolean).join(" · "), "meta"),
+    element("p", [item.regulation_name, item.jurisdiction, item.enforcement_timeline].filter(Boolean).join(" / "), "meta"),
     element("p", item.affected_product_area, "meta"),
     element("p", item.summary),
     element("h3", "Suggested next step"),
     element("p", item.action));
-  const citation = element("p", [item.source, item.published].filter(Boolean).join(" · "), "meta");
+  const citation = element("p", [item.source, item.published].filter(Boolean).join(" / "), "meta");
   if (/^https?:\/\//i.test(item.link)) {
     const anchor = element("a", "Read source");
     anchor.href = item.link;
     anchor.target = "_blank";
     anchor.rel = "noopener noreferrer";
-    citation.append(" · ", anchor);
+    citation.append(" / ", anchor);
   }
   node.append(citation);
   if (view === "signals") {
@@ -49,7 +49,8 @@ function showOverview(signals) {
     ["Act Now", signals.filter(item => item.quadrant.endsWith("Act Now")).length],
     ["Plan Ahead", signals.filter(item => item.quadrant.endsWith("Plan Ahead")).length],
   ]) {
-    const stat = element("div", "", "overview-stat");
+    const stat = element("a", "", "overview-stat");
+    stat.href = name === "All signals" ? "signals.html" : "signals.html?" + new URLSearchParams({ lane: name });
     stat.append(element("strong", String(total)), element("span", name));
     overview.append(stat);
   }
@@ -63,7 +64,10 @@ function showOverview(signals) {
     const link = element("a", item.title);
     link.href = briefUrl(item);
     heading.append(link);
-    row.append(heading, element("p", item.quadrant + " · " + item.risk_score + "/10", "meta"));
+    const context = element("p", [item.jurisdiction, item.affected_product_area].filter(Boolean).join(" / "), "meta");
+    const description = element("div", "");
+    description.append(heading, context);
+    row.append(description, element("p", item.quadrant + " / " + item.risk_score + "/10", "meta"));
     list.append(row);
   }
   if (!prioritized.length) list.append(element("p", "No signals in the current snapshot."));
@@ -85,6 +89,7 @@ function showBriefs(signals) {
   const status = byId("copy-status");
   function renderBrief() {
     detail.replaceChildren(card(signals[Number(picker.value)]));
+    transitionIn(detail);
     status.textContent = "";
   }
   picker.addEventListener("change", renderBrief);
@@ -92,7 +97,7 @@ function showBriefs(signals) {
     const item = signals[Number(picker.value)];
     const draft = [
       item.title,
-      [item.quadrant, item.risk_score + "/10", item.jurisdiction, item.enforcement_timeline].filter(Boolean).join(" · "),
+      [item.quadrant, item.risk_score + "/10", item.jurisdiction, item.enforcement_timeline].filter(Boolean).join(" / "),
       "Product area: " + item.affected_product_area,
       "Product impact: " + item.summary,
       "Suggested next step: " + item.action,
@@ -109,6 +114,35 @@ function showBriefs(signals) {
   renderBrief();
 }
 
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+let active;
+let animate;
+function transitionIn(node) {
+  if (!animate || reduced.matches) return;
+  active?.stop();
+  active = animate(node, { opacity: [0.65, 1], transform: ["translateY(6px)", "translateY(0)"] }, { duration: 0.2 });
+}
+
+function motionPreferences() {
+  active?.stop();
+  if (reduced.matches) document.querySelector(".sweep")?.getAnimations().forEach(effect => effect.finish());
+}
+reduced.addEventListener("change", motionPreferences);
+window.addEventListener("pagehide", () => active?.stop());
+
+if (!reduced.matches && view === "home") {
+  import("https://cdn.jsdelivr.net/npm/animejs@4.2.2/waapi/+esm").then(({ waapi }) => {
+    if (reduced.matches) return;
+    const sweep = waapi.animate(".sweep", { rotate: ["-145deg", "0deg"], duration: 1450, ease: "outCubic" });
+    window.addEventListener("pagehide", () => sweep.revert(), { once: true });
+  }).catch(() => {});
+}
+if (!reduced.matches && view !== "home") {
+  import("https://cdn.jsdelivr.net/npm/motion@12.23.24/mini/+esm").then(module => {
+    animate = module.animate;
+  }).catch(() => {});
+}
+
 try {
   const response = await fetch("signals.json", { cache: "no-cache" });
   if (!response.ok) throw Error("No snapshot");
@@ -119,7 +153,8 @@ try {
   } else if (view === "briefs") {
     showBriefs(signals);
   } else {
-    let lane = "";
+    const requestedLane = new URLSearchParams(location.search).get("lane");
+    let lane = lanes.includes(requestedLane) ? requestedLane : "";
     const buttons = new Map();
     const filters = fields.map(id => [id, byId(id)]);
     for (const [id, select] of filters) {
@@ -129,7 +164,15 @@ try {
     for (const name of lanes) {
       const button = element("button", "");
       button.type = "button";
-      button.addEventListener("click", () => { lane = lane === name ? "" : name; render(); });
+      button.addEventListener("click", () => {
+        lane = lane === name ? "" : name;
+        const url = new URL(location.href);
+        if (lane) url.searchParams.set("lane", lane);
+        else url.searchParams.delete("lane");
+        history.replaceState(null, "", url);
+        render();
+        transitionIn(byId("signals"));
+      });
       buttons.set(name, button);
       byId("matrix").append(button);
     }
